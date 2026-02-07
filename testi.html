@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | Sharmaa Raj Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0c0a09;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top right, #3d2317 0%, #0c0a09 100%);
+            z-index: -2;
+        }
+
+        .ghost-text {
+            position: fixed;
+            top: 10%;
+            right: -5%;
+            font-size: 20vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            z-index: -1;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        /* Centered Nav Pill */
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+        }
+
+        /* Testimonial Card Styling */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #ff6b00;
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px -20px rgba(255, 107, 0, 0.2);
+        }
+
+        /* Animated Quote Icon */
+        .quote-icon {
+            color: #ff6b00;
+            font-size: 3rem;
+            line-height: 1;
+            opacity: 0.3;
+            transition: 0.3s;
+        }
+
+        .testimonial-card:hover .quote-icon {
+            opacity: 1;
+            transform: rotate(-10deg);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #mobileMenu {
+            transition: transform 0.4s ease;
+        }
+
+        #mobileMenu.hidden-menu {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-gradient-overlay"></div>
+    <div class="ghost-text">REVIEWS</div>
+
+    <nav class="fixed top-6 md:top-8 left-0 w-full z-50 px-6 md:px-12 flex justify-between items-center">
+        <div
+            class="hidden md:flex bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-8 py-2.5 space-x-8 text-sm">
+            <a href="index.html">SHARMAA RAJ</a> </div>
+
+        <div class="hidden md:flex nav-pill px-8 py-2.5 space-x-8 text-sm absolute left-1/2 -translate-x-1/2">
+            <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+            <a href="about.html" class="hover:text-orange-500 transition">About</a>
+            <a href="services.html" class="hover:text-orange-500 transition">Services</a>
+            <a href="projects.html" class="hover:text-orange-500 transition">Projects</a>
+            <a href="testi.html" class="hover:text-orange-500 transition font-bold text-orange-500">Testimonials</a>
+            <a href="contact.html" class="hover:text-orange-500 transition">Contact</a>
+        </div>
+
+        <button id="menuBtn"
+            class="block md:hidden text-orange-400 z-[70] p-3 bg-white/10 backdrop-blur-md rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-orange-400"
+            aria-label="Open menu" title="Open menu"
+            style="backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);">
+            <span class="sr-only">Open menu</span>
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        <button
+            class="hidden md:flex bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-8 py-2.5 space-x-8 text-sm"><a
+                href="contact.html">Get in Touch</a></button>
+    </nav>
+
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-black/70 backdrop-blur-2xl z-[60] flex flex-col items-center justify-center space-y-8 text-2xl hidden-menu md:hidden">
+        <button id="closeBtn"
+            class="absolute top-8 right-8 text-4xl text-white z-[80] p-2 bg-white/5 rounded-full focus:outline-none"
+            aria-label="Close menu" title="Close menu">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="testi.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main class="container mx-auto px-6 pt-32 md:pt-48 pb-20">
+
+        <header class="max-w-4xl mb-16 reveal">
+            <h1 class="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-6">Client <span
+                    class="text-orange-500 italic font-light">Voices.</span></h1>
+            <p class="text-xl text-gray-400 font-light max-w-2xl leading-relaxed">
+                Trusted by industry leaders and creative visionaries to deliver high-impact digital experiences.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+
+            <div class="testimonial-card p-10 rounded-[32px] reveal">
+                <div class="quote-icon mb-4">“</div>
+                <p class="text-gray-300 italic leading-relaxed mb-8">
+                    "Consistent, creative, and grounded....he’s built for bigger stages....Proud to call him my junior,
+                    prouder to call him my brother."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-orange-600 flex items-center justify-center font-bold text-black">
+                        VP</div>
+                    <div>
+                        <h4 class="font-bold text-sm">Vishnu Prasad</h4>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Founder Of Aspivox</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card p-10 rounded-[32px] reveal delay-200">
+                <div class="quote-icon mb-4">“</div>
+                <p class="text-gray-300 italic leading-relaxed mb-8">
+                    "Sharmaa Raj perfectly captured our 20-year manufacturing legacy in a modern digital format. The
+                    professional website and integrated enquiry system he built have significantly streamlined our
+                    industrial business operations."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-[#222] border border-orange-500/30 flex items-center justify-center font-bold text-orange-500">
+                        SV</div>
+                    <div>
+                        <h4 class="font-bold text-sm">Pranhav</h4>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Vasanthamfibres</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card p-10 rounded-[32px] reveal delay-400">
+                <div class="quote-icon mb-4">“</div>
+                <p class="text-gray-300 italic leading-relaxed mb-8">
+                    "Sharmaa is a dedicated team player who brings both technical depth and a great attitude to every
+                    sprint. He is a reliable developer who always delivers excellence under pressure."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-orange-600 flex items-center justify-center font-bold text-black">
+                        SY</div>
+                    <div>
+                        <h4 class="font-bold text-sm">Tamilarasan</h4>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Teammate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card p-10 rounded-[32px] reveal">
+                <div class="quote-icon mb-4">“</div>
+                <p class="text-gray-300 italic leading-relaxed mb-8">
+                    "Raj is a rare talent who can handle both UI code and high-end video production. Working with him on
+                    various projects has been an absolute masterclass in creativity."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-[#222] border border-orange-500/30 flex items-center justify-center font-bold text-orange-500">
+                        MM</div>
+                    <div>
+                        <h4 class="font-bold text-sm">Mohanasundaram</h4>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Teammate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card p-10 rounded-[32px] reveal">
+                <div class="quote-icon mb-4">“</div>
+                <p class="text-gray-300 italic leading-relaxed mb-8">
+                    "Sharmaa's work on our Warehouse Management System was exceptional. He simplified a very complex
+                    technical dashboard into a beautiful, intuitive UI that our team loves using."
+                </p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-orange-600 flex items-center justify-center font-bold text-black">
+                        VP</div>
+                    <div>
+                        <h4 class="font-bold text-sm">Yaahaswini</h4>
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest">Teammate</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            menuBtn.onclick = () => mobileMenu.classList.remove('hidden-menu');
+            closeBtn.onclick = () => mobileMenu.classList.add('hidden-menu');
+
+            // Scroll Reveal Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

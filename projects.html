@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Sharmaa Raj Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0c0a09;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Harmonized Background Theme */
+        .bg-gradient-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at bottom right, #3d2317 0%, #0c0a09 100%);
+            z-index: -2;
+        }
+
+        .ghost-text {
+            position: fixed;
+            top: 15%;
+            right: -5%;
+            font-size: 20vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            z-index: -1;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        /* Nav Pill - Centered Layout */
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+        }
+
+        /* Filter Buttons Styling */
+        .filter-btn {
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .filter-btn.active {
+            background-color: #ff6b00;
+            color: #000000;
+            border-color: #ff6b00;
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+        }
+
+        /* Glassmorphism Project Cards */
+        .project-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-item.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            border-color: #ff6b00;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -20px rgba(255, 107, 0, 0.2);
+        }
+
+        /* Mobile Menu */
+        #mobileMenu {
+            transition: transform 0.4s ease;
+        }
+
+        #mobileMenu.hidden-menu {
+            transform: translateX(100%);
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-gradient-overlay"></div>
+    <div id="ghost" class="ghost-text">WORK</div>
+
+    <nav class="fixed top-6 md:top-8 left-0 w-full z-50 px-6 md:px-12 flex justify-between items-center reveal active">
+        <button
+            class="hidden md:flex bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-8 py-2.5 space-x-8 text-sm"><a
+                href="index.html">SHARMAA RAJ</a></button>
+
+        <div class="hidden md:flex nav-pill px-8 py-2.5 space-x-8 text-sm absolute left-1/2 -translate-x-1/2">
+            <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+            <a href="about.html" class="hover:text-orange-500 transition">About</a>
+            <a href="services.html" class="hover:text-orange-500 transition">Services</a>
+            <a href="projects.html" class="hover:text-orange-500 transition font-bold text-orange-500">Projects</a>
+            <a href="testi.html" class="hover:text-orange-500 transition">Testimonials</a>
+            <a href="contact.html" class="hover:text-orange-500 transition">Contact</a>
+        </div>
+
+        <button id="menuBtn"
+            class="block md:hidden text-orange-400 z-[70] p-3 bg-white/10 backdrop-blur-md rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-orange-400"
+            aria-label="Open menu" title="Open menu"
+            style="backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);">
+            <span class="sr-only">Open menu</span>
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        <button
+            class="hidden md:flex bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-8 py-2.5 space-x-8 text-sm"><a
+                href="contact.html">Collaborate</a></button>
+    </nav>
+
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-black/70 backdrop-blur-2xl z-[60] flex flex-col items-center justify-center space-y-8 text-2xl hidden-menu md:hidden">
+        <button id="closeBtn"
+            class="absolute top-8 right-8 text-4xl text-white z-[80] p-2 bg-white/5 rounded-full focus:outline-none"
+            aria-label="Close menu" title="Close menu">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="testi.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main class="container mx-auto px-6 pt-32 md:pt-48 pb-20">
+
+        <header class="mb-16 text-center reveal active">
+            <h1 class="text-5xl md:text-8xl font-black uppercase mb-12 tracking-tighter">Selected <span
+                    class="text-orange-500">Works</span></h1>
+
+            <div id="filter-container" class="flex flex-wrap justify-center gap-3">
+                <button class="filter-btn active px-6 md:px-8 py-3 rounded-full"
+                    onclick="filterProjects('all', this)">All Work</button>
+                <button class="filter-btn px-6 md:px-8 py-3 rounded-full" onclick="filterProjects('uiux', this)">UI/UX
+                    Design</button>
+                <button class="filter-btn px-6 md:px-8 py-3 rounded-full" onclick="filterProjects('video', this)">Video
+                    Editing</button>
+                <button class="filter-btn px-6 md:px-8 py-3 rounded-full" onclick="filterProjects('brand', this)">Brand
+                    Ads</button>
+            </div>
+        </header>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <div class="project-item uiux reveal active" data-category="uiux">
+                <div class="project-card p-6 h-full flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800"
+                        class="rounded-2xl mb-6 grayscale hover:grayscale-0 transition-all duration-700" alt="WMS">
+                    <span class="text-orange-500 text-[10px] font-bold tracking-widest uppercase mb-2">UI/UX
+                        Designer</span>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Warehouse Management System</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Comprehensive software prototype
+                        featuring real-time sensor dashboards and inventory logic.</p>
+                </div>
+            </div>
+            <div class="project-item uiux reveal active" data-category="uiux">
+                <div class="project-card p-6 h-full flex flex-col">
+                    <img src="image/vasantham.png"
+                        class="rounded-2xl mb-6 grayscale hover:grayscale-0 transition-all duration-700" alt="WMS">
+                    <span class="text-orange-500 text-[10px] font-bold tracking-widest uppercase mb-2">UI/UX
+                        Designer</span>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Vasantham fibreglass Industry</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Vasantham fibreglass industry |
+                        Full-Stack Web Development Led the digital transformation for Vasanthamfibresx by designing and
+                        developing a robust corporate web presence from the ground up. The project involved creating a
+                        custom UI/UX framework to align with their brand identity, optimizing front-end performance for
+                        faster load times, and ensuring a fully responsive architecture to maximize user engagement
+                        across all platforms.</p>
+                </div>
+            </div>
+
+            <div class="project-item video reveal active" data-category="video">
+                <div class="project-card p-6 h-full flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800"
+                        class="rounded-2xl mb-6 grayscale hover:grayscale-0 transition-all duration-700"
+                        alt="Dine Fine">
+                    <span class="text-orange-500 text-[10px] font-bold tracking-widest uppercase mb-2">Video
+                        Editor</span>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Dine Fine Restaurant Ad</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">A Tamil-language narrative advertisement
+                        showcasing food combos with Ajay and Priya.</p>
+                </div>
+            </div>
+
+            <div class="project-item uiux reveal active" data-category="uiux">
+                <div class="project-card p-6 h-full flex flex-col">
+                    <img src="image/health.png"
+                        class="rounded-2xl mb-6 grayscale hover:grayscale-0 transition-all duration-700"
+                        alt="HealthNet">
+                    <span class="text-orange-500 text-[10px] font-bold tracking-widest uppercase mb-2">UI/UX
+                        Designer</span>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">5G HealthNet Wallet</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">Decentralized health record wallet
+                        concept for smart-care accessibility.</p>
+                </div>
+            </div>
+
+            <div class="project-item brand reveal active" data-category="brand">
+                <div class="project-card p-6 h-full flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800"
+                        class="rounded-2xl mb-6 grayscale hover:grayscale-0 transition-all duration-700"
+                        alt="Swan Clamps">
+                    <span class="text-orange-500 text-[10px] font-bold tracking-widest uppercase mb-2">Video
+                        Production</span>
+                    <h3 class="text-2xl font-bold mb-4 uppercase">Swan Clamps Industrial</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">B2B narrative advertisement for
+                        Madurai-based Swan Clamps highlighting industrial heritage.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            menuBtn.onclick = () => mobileMenu.classList.remove('hidden-menu');
+            closeBtn.onclick = () => mobileMenu.classList.add('hidden-menu');
+
+            // Scroll Reveal Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Parallax Ghost Text
+            const ghost = document.getElementById('ghost');
+            window.onscroll = () => {
+                let value = window.scrollY;
+                ghost.style.top = 15 - (value * 0.05) + '%';
+            }
+        });
+
+        function filterProjects(category, btn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const items = document.querySelectorAll('.project-item');
+
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.classList.remove('hidden');
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

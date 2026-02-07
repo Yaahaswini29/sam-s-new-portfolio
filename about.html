@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Sharmaa Raj</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0c0a09;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at bottom left, #3d2317 0%, #0c0a09 100%);
+            z-index: -2;
+        }
+
+        .ghost-text {
+            position: fixed;
+            bottom: 5%;
+            left: -2%;
+            font-size: 18vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            z-index: -1;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .skill-pill:hover {
+            background: #ff6b00;
+            color: black;
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.4);
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0c0a09 0%, transparent 40%);
+        }
+
+        /* --- INDEPENDENT SCROLL FOR EXPERIENCE --- */
+        .experience-scroll {
+            max-height: 500px;
+            /* Adjust height based on preference */
+            overflow-y: auto;
+            padding-right: 15px;
+            scrollbar-width: thin;
+            scrollbar-color: #ff6b00 transparent;
+        }
+
+        .experience-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .experience-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .experience-scroll::-webkit-scrollbar-thumb {
+            background: #ff6b00;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 107, 0, 0.3);
+        }
+
+        #mobileMenu {
+            transition: transform 0.4s ease;
+        }
+
+        #mobileMenu.hidden-menu {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-gradient-overlay"></div>
+    <div id="ghost" class="ghost-text">STORY</div>
+
+    <nav class="fixed top-8 left-0 w-full z-50 px-6 md:px-12 flex justify-between items-center">
+        <div
+            class="hidden md:flex bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-6 py-2 text-sm font-bold tracking-tighter uppercase">
+            <a href="index.html">SHARMAA RAJ</a>
+        </div>
+        <div
+            class="hidden md:flex mx-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-8 py-2.5 space-x-8 text-sm">
+            <a href="index.html" class="hover:text-orange-500 transition">Home</a>
+            <a href="about.html" class="hover:text-orange-500 transition font-bold text-orange-500">About</a>
+            <a href="services.html" class="hover:text-orange-500 transition">Services</a>
+            <a href="projects.html" class="hover:text-orange-500 transition">Projects</a>
+            <a href="testi.html" class="hover:text-orange-500 transition">Testimonials</a>
+            <a href="contact.html" class="hover:text-orange-500 transition">Contact</a>
+        </div>
+        <button id="menuBtn"
+            class="block md:hidden text-orange-400 z-[70] p-3 bg-white/10 backdrop-blur-md rounded-full shadow-md focus:outline-none focus:ring-2 focus:ring-orange-400"
+            aria-label="Open menu" title="Open menu"
+            style="backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);">
+            <span class="sr-only">Open menu</span>
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-black/70 backdrop-blur-2xl z-[60] flex flex-col items-center justify-center space-y-8 text-2xl hidden-menu md:hidden">
+        <button id="closeBtn"
+            class="absolute top-8 right-8 text-4xl text-white z-[80] p-2 bg-white/5 rounded-full focus:outline-none"
+            aria-label="Close menu" title="Close menu">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="testi.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main class="container mx-auto px-6 pt-32 lg:pt-40 pb-20">
+        <h1 class="block lg:hidden text-4xl font-black uppercase text-center mb-8 tracking-wider">
+            Know About <span class="text-orange-500">Me</span>
+        </h1>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+            <div class="reveal">
+                <div class="image-container aspect-[4/5] bg-[#1a1715]">
+                    <img src="image/sam2.jpeg" alt="Sharmaa Raj"
+                        class="w-full h-full object-cover transition-all duration-700">
+                </div>
+                <div class="mt-8 grid grid-cols-2 gap-4">
+                    <div class="bg-white/5 p-6 rounded-3xl border border-white/5">
+                        <h4 class="text-orange-500 text-3xl font-bold">2+</h4>
+                        <p class="text-gray-400 text-sm mt-1 uppercase tracking-widest">Industry Years</p>
+                    </div>
+                    <div class="bg-white/5 p-6 rounded-3xl border border-white/5">
+                        <h4 class="text-orange-500 text-3xl font-bold">30+</h4>
+                        <p class="text-gray-400 text-sm mt-1 uppercase tracking-widest">Projects Completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <section class="reveal">
+
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 leading-none uppercase">A Designer with <span
+                            class="text-orange-500 italic font-light">Vision.</span></h1>
+
+                    <p class="text-xl text-gray-300 font-light leading-relaxed">
+
+                        I am Sharmaa Raj, a multidisciplinary designer and Freelancer based in India. I specialize in
+                        bridging the gap between complex functionality and intuitive human experiences.
+
+                    </p>
+
+                    <p class="text-gray-400 mt-6 leading-relaxed">
+
+                        From crafting responsive websites to designing intuitive user experiences and enhancing visuals
+                        with modern editing tools, I focus on delivering work that adds real value. I believe in clear
+                        communication, attention to detail, and meeting deadlines without compromise.
+
+                    </p>
+
+                </section>
+
+                <section class="reveal">
+                    <h2 class="text-sm font-bold text-orange-500 uppercase tracking-[0.3em] mb-6">Core Toolkit</h2>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Figma</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Flutter</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">CapCut</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Arduino </span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Firebase</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">UI&UX Charracter</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Brand Stratergy</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Embedded Design</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Veo3 </span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Filmora</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Microsoft 365</span>
+
+                        <span class="skill-pill px-6 py-3 rounded-full text-sm">Canva</span>
+                    </div>
+                </section>
+
+                <section class="reveal delay-300">
+                    <h2 class="text-sm font-bold text-orange-500 uppercase tracking-[0.3em] mb-6">Experience</h2>
+                    <div class="space-y-8">
+                        <div class="border-l-2 border-orange-500/30 pl-6 relative">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-orange-500"></div>
+                            <h3 class="text-xl font-bold">Upgrade</h3>
+                            <p class="text-gray-500 text-sm italic">Upcomming</p>
+                            <p class="text-gray-400 mt-2">From freelancing to founding — a startup in progress.
+                                Passionate about turning skills into sustainable ventures.</p>
+                        </div>
+                        <div class="border-l-2 border-orange-500/30 pl-6 relative">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-orange-500"></div>
+                            <h3 class="text-xl font-bold">Google Developer Groups (GDG)</h3>
+                            <p class="text-gray-500 text-sm italic">Present</p>
+                            <p class="text-gray-400 mt-2">Core Member of Google Developer Groups (GDG).
+                                Engaged in hands-on learning, collaboration, and community-driven tech programs.</p>
+                        </div>
+                        <div class="border-l-2 border-orange-500/30 pl-6 relative">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-orange-500"></div>
+                            <h3 class="text-xl font-bold">Social Media Manager</h3>
+                            <p class="text-gray-500 text-sm italic">Present</p>
+                            <p class="text-gray-400 mt-2">Social Media Manager, English Literary Club (ELC).
+                                Managed content strategy, boosted engagement, and grew the club’s digital presence
+                                through consistent, creative campaigns.</p>
+                        </div>
+                        <div class="border-l-2 border-orange-500/30 pl-6 relative">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-orange-500"></div>
+                            <h3 class="text-xl font-bold">Freelancer</h3>
+                            <p class="text-gray-500 text-sm italic">Present</p>
+                            <p class="text-gray-400 mt-2">Leading design for multiple B2B and consumer-facing
+                                applications with a focus on high-conversion interfaces.</p>
+                        </div>
+                        <div class="border-l-2 border-orange-500/30 pl-6 relative">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-orange-500/30"></div>
+                            <h3 class="text-xl font-bold">Department Coordinator</h3>
+                            <p class="text-gray-500 text-sm">2024 - 2025</p>
+                            <p class="text-gray-400 mt-2">Served as Department Coordinator of the English Literary Club
+                                (ELC).
+                                Led and coordinated events to enhance communication and leadership skills.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="reveal pt-6">
+                    <a href="image/resume.pdf" target="_blank" download="Sharma_Raj_Resume.pdf"
+                        class="inline-flex items-center justify-center gap-3 bg-white text-black px-10 py-5 rounded-2xl font-bold text-lg hover:bg-orange-500 hover:text-white transition-all duration-300 shadow-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Download CV</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menuBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            menuBtn.onclick = () => mobileMenu.classList.remove('hidden-menu');
+            closeBtn.onclick = () => mobileMenu.classList.add('hidden-menu');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            const ghost = document.getElementById('ghost');
+            window.onscroll = () => {
+                let value = window.scrollY;
+                ghost.style.left = -2 + value * 0.05 + '%';
+            }
+        });
+    </script>
+</body>
+
+</html>
